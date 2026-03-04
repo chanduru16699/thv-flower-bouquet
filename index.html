@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My E-Commerce Store</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f4f4;
+        }
+
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav {
+            background: #34495e;
+            padding: 10px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: yellow;
+        }
+
+        .container {
+            width: 90%;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .product {
+    background: white;
+    padding: 15px;
+    border-radius: 5px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.product img {
+    width: 100%;
+    height: auto;
+    max-height: 250px;
+    object-fit: contain;
+}
+        .product h3 {
+            margin: 10px 0;
+        }
+
+        .product p {
+            color: green;
+            font-weight: bold;
+        }
+
+        button {
+            padding: 8px 15px;
+            background: #3498db;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background: #2980b9;
+        }
+
+        .cart {
+            text-align: right;
+            padding: 10px;
+            font-weight: bold;
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 20px;
+        }
+
+        .contact {
+            background: white;
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 5px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>THV Flower Bouquet</h1>
+    <p>Best Products at Affordable Prices</p>
+</header>
+
+<nav>
+    <a href="#">Home</a>
+    <a href="#products">Products</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<div class="container">
+    <div class="cart">
+        Cart Items: <span id="cart-count">0</span>
+    </div>
+
+    <h2 id="products">Our Products</h2>
+    <div class="products">
+
+        <div class="product">
+            <img src="https://image2url.com/r2/default/images/1771860606091-66b86e4b-629d-45ee-9617-8c44e99659df.webp" alt="Product">
+            <h3>rose bouquet</h3>
+            <p>$50</p>
+            <button onclick="addToCart()">Add to Cart</button>
+        </div>
+
+        <div class="product">
+           <img src="https://image2url.com/r2/default/images/1771860943710-2be1651e-a328-40a4-8f2e-9912b8975f0b.jpg" alt="Product">
+            <h3>tulip bouquet</h3>
+            <p>$50</p>
+            <button onclick="addToCart()">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="https://image2url.com/r2/default/images/1771861074286-255cd70b-cfb1-4b4d-a524-81f5ba899b53.jpg" alt="Product">
+            <h3>sunflower bouquet</h3>
+            <p>$70</p>
+            <button onclick="addToCart()">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="https://image2url.com/r2/default/images/1771861025256-be23fcf5-0a8e-4228-ac87-2959822da3f3.jpg" alt="Product">
+            <h3>lily bouquet</h3>
+            <p>$50</p>
+            <button onclick="addToCart()">Add to Cart</button>
+        </div>
+
+    </div>
+
+    <div class="contact" id="contact">
+        <h2>Contact Us</h2>
+        <form>
+            <label>Name:</label>
+            <input type="text" placeholder="Enter your name">
+
+            <label>Email:</label>
+            <input type="email" placeholder="Enter your email">
+
+            <label>Message:</label>
+            <textarea rows="4" placeholder="Your message"></textarea>
+
+            <button type="submit">Send Message</button>
+        </form>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 THV Flower Bouquet | All Rights Reserved</p>
+</footer>
+
+<script>
+    let count = 0;
+    function addToCart() {
+        count++;
+        document.getElementById("cart-count").innerText = count;
+    }
+</script>
+
+</body>
+</html>
